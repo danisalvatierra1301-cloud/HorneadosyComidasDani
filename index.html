@@ -750,71 +750,56 @@
     <script>
     document.addEventListener("DOMContentLoaded", () => {
         // 1. Datos de productos
-        const products = [
-            {
-                id: "emp_carne",
-                name: "Empanadas de Carne",
-                price: 4.00,
-                badge: "Tradicional",
-                image: "https://cocinaderestauranteencasa.com/wp-content/uploads/2023/05/LISTA-1170x840.jpg.webp"
-            },
-            {
-                id: "emp_arabes",
-                name: "Empanadas Árabes",
-                price: 4.00,
-                badge: "Especialidad",
-                image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSNz0MsnsUhw2pSjS6ua_Q3VAHgj7w5DCRpFHJfSyHFTw&s=10"
-            },
-            {
-                id: "emp_queso",
-                name: "Empanadas de Queso",
-                price: 4.00,
-                badge: "Fresco",
-                image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRCc7I6e7y6jeICq0nOGocb0EVBnSgzNWBaU736MGLVGBqcJcBIec2fIGE&s=10"
-            },
-            {
-                id: "emp_pollo",
-                name: "Empanadas de Pollo",
-                price: 4.00,
-                badge: "Clásica",
-                image: "https://www.superpollo.cl/img/recetas/empanadas-de-pollo.webp"
-            },
-            {
-                id: "cunape",
-                name: "Cuñapé",
-                price: 4.00,
-                badge: "Fresco",
-                image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTL7y8Ru0pUzkcwQnDu0FoMCg1e_-VBiXdQspD6T3zPa1ff4ZNAy0SPDB4&s=10"
-            },
-            {
-                id: "cunape_frito",
-                name: "Cuñapé Frito",
-                price: 4.00,
-                badge: "Frito",
-                image: "https://img-global.cpcdn.com/recipes/7f37d9a5f110d355/680x781cq80/cunape-frito-foto-principal.jpg"
-            },
-            {
-                id: "keperi_horno",
-                name: "Keperí al Horno",
-                price: 20.00,
-                badge: "Al Horno",
-                image: ""
-            },
-            {
-                id: "keperi_horno_arroz_batido",
-                name: "Keperí al Horno con Arroz Batido",
-                price: 25.00,
-                badge: "Especial",
-                image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTYd7BID39kIYL75zyAT6vuSZcCbgLr35xtx7Jue-yS2GpUSK78Agwj3oau&s=10"
-            },
-            {
-                id: "cordon_blue",
-                name: "Cordon Blue de Pollo",
-                price: 25.00,
-                badge: "Destacado",
-                image: "https://thumbs.dreamstime.com/b/pollo-de-cordon-bleu-con-arroz-y-perejil-98977913.jpg"
+        let products = [];
+        const badgeMap = {
+            "emp_carne": "Tradicional",
+            "emp_arabes": "Especialidad",
+            "emp_queso": "Fresco",
+            "emp_pollo": "Clásica",
+            "cunape": "Fresco",
+            "cunape_frito": "Frito",
+            "keperi_horno": "Al Horno",
+            "keperi_horno_arroz_batido": "Especial",
+            "cordon_blue": "Destacado"
+        };
+
+        // Función para cargar productos de productos.json de forma dinámica
+        async function fetchProducts() {
+            try {
+                // Usamos un parámetro de consulta para evitar el almacenamiento en caché del navegador (cache busting)
+                const response = await fetch(`productos.json?_t=${Date.now()}`, { cache: "no-store" });
+                if (!response.ok) {
+                    throw new Error("No se pudo cargar productos.json: " + response.statusText);
+                }
+                const data = await response.json();
+
+                // Mapear el JSON de productos al formato utilizado por la aplicación
+                const mappedProducts = data.map(item => ({
+                    id: item.id,
+                    name: item.nombre,
+                    price: Number(item.precio),
+                    badge: badgeMap[item.id] || "Nuevo",
+                    image: item.imagen_url,
+                    description: item.descripcion,
+                    disponibilidad: item.disponibilidad
+                }));
+
+                const currentStr = JSON.stringify(mappedProducts);
+                const prevStr = JSON.stringify(products);
+
+                if (currentStr !== prevStr) {
+                    products = mappedProducts;
+                    renderCatalog();
+                    // También actualizamos la interfaz del carrito por si cambiaron nombres o precios
+                    updateCartUI();
+                }
+            } catch (error) {
+                console.error("Error al obtener productos:", error);
             }
-        ];
+        }
+
+        // Iniciar polling para detectar actualizaciones en productos.json cada 3 segundos
+        setInterval(fetchProducts, 3000);
 
         // 2. Estado del carrito
         let cart = [];
@@ -843,7 +828,11 @@
         // 3. Renderizar catálogo de productos
         function renderCatalog() {
             if (!productsGrid) return;
-            productsGrid.innerHTML = products.map(product => `
+
+            // Ocultar productos que no estén disponibles (disponibilidad === false)
+            const availableProducts = products.filter(product => product.disponibilidad !== false);
+
+            productsGrid.innerHTML = availableProducts.map(product => `
                 <div class="product-card${product.image ? "" : " no-image"}">
                     ${product.badge ? `<span class="product-badge">${product.badge}</span>` : ""}
                     ${product.image ? `
@@ -1038,8 +1027,9 @@
         }
 
         // Inicializar
-        renderCatalog();
-        updateCartUI();
+        fetchProducts().then(() => {
+            updateCartUI();
+        });
     });
     </script>
 
