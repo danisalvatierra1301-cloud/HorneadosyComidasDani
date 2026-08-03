@@ -1,0 +1,83 @@
+[
+  {
+    "id": "emp_carne",
+    "nombre": "Empanadas de Carne",
+    "precio": 4.0,
+    "moneda": "BS",
+    "descripcion": "Tradicional empanada de carne, jugosa, sazonada a la perfección y horneada al instante con masa casera.",
+    "imagen_url": "https://cocinaderestauranteencasa.com/wp-content/uploads/2023/05/LISTA-1170x840.jpg.webp",
+    "disponibilidad": true
+  },
+  {
+    "id": "emp_arabes",
+    "nombre": "Empanadas Árabes",
+    "precio": 4.0,
+    "moneda": "BS",
+    "descripcion": "Especialidad de la casa. Empanadas árabes con un toque de limón y condimentos tradicionales que resaltan su exquisito sabor.",
+    "imagen_url": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSNz0MsnsUhw2pSjS6ua_Q3VAHgj7w5DCRpFHJfSyHFTw&s=10",
+    "disponibilidad": true
+  },
+  {
+    "id": "emp_queso",
+    "nombre": "Empanadas de Queso",
+    "precio": 4.0,
+    "moneda": "BS",
+    "descripcion": "Deliciosa empanada con abundante queso fresco derretido, envuelto en una masa crujiente y dorada.",
+    "imagen_url": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRCc7I6e7y6jeICq0nOGocb0EVBnSgzNWBaU736MGLVGBqcJcBIec2fIGE&s=10",
+    "disponibilidad": true
+  },
+  {
+    "id": "emp_pollo",
+    "nombre": "Empanadas de Pollo",
+    "precio": 4.0,
+    "moneda": "BS",
+    "descripcion": "Clásica empanada rellena de jugoso pollo desmenuzado y vegetales seleccionados, horneada al momento.",
+    "imagen_url": "https://www.superpollo.cl/img/recetas/empanadas-de-pollo.webp",
+    "disponibilidad": true
+  },
+  {
+    "id": "cunape",
+    "nombre": "Cuñapé",
+    "precio": 4.0,
+    "moneda": "BS",
+    "descripcion": "Tradicional pancito de almidón de yuca y abundante queso de la región, fresco y recién horneado.",
+    "imagen_url": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTL7y8Ru0pUzkcwQnDu0FoMCg1e_-VBiXdQspD6T3zPa1ff4ZNAy0SPDB4&s=10",
+    "disponibilidad": true
+  },
+  {
+    "id": "cunape_frito",
+    "nombre": "Cuñapé Frito",
+    "precio": 4.0,
+    "moneda": "BS",
+    "descripcion": "Crujiente cuñapé frito, una delicia dorada por fuera y suave y quesosa por dentro.",
+    "imagen_url": "https://img-global.cpcdn.com/recipes/7f37d9a5f110d355/680x781cq80/cunape-frito-foto-principal.jpg",
+    "disponibilidad": true
+  },
+  {
+    "id": "keperi_horno",
+    "nombre": "Keperí al Horno",
+    "precio": 20.0,
+    "moneda": "BS",
+    "descripcion": "Exquisito corte de keperí tiernizado y cocido a fuego lento en el horno, con el sabor casero tradicional.",
+    "imagen_url": "",
+    "disponibilidad": true
+  },
+  {
+    "id": "keperi_horno_arroz_batido",
+    "nombre": "Keperí al Horno con Arroz Batido",
+    "precio": 25.0,
+    "moneda": "BS",
+    "descripcion": "Nuestra especialidad de keperí tierno al horno acompañado de un delicioso y cremoso arroz batido tradicional.",
+    "imagen_url": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTYd7BID39kIYL75zyAT6vuSZcCbgLr35xtx7Jue-yS2GpUSK78Agwj3oau&s=10",
+    "disponibilidad": true
+  },
+  {
+    "id": "cordon_blue",
+    "nombre": "Cordon Blue de Pollo",
+    "precio": 25.0,
+    "moneda": "BS",
+    "descripcion": "Destacado filete de pollo enrollado, relleno de jamón y queso derretido, empanizado y dorado a la perfección.",
+    "imagen_url": "https://thumbs.dreamstime.com/b/pollo-de-cordon-bleu-con-arroz-y-perejil-98977913.jpg",
+    "disponibilidad": true
+  }
+]
