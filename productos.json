@@ -2,7 +2,7 @@
   {
     "id": "emp_carne",
     "nombre": "Empanadas de Carne",
-    "precio": 4.0,
+    "precio": 5.0,
     "moneda": "BS",
     "descripcion": "Tradicional empanada de carne, jugosa, sazonada a la perfección y horneada al instante con masa casera.",
     "imagen_url": "https://cocinaderestauranteencasa.com/wp-content/uploads/2023/05/LISTA-1170x840.jpg.webp",
@@ -11,7 +11,7 @@
   {
     "id": "emp_arabes",
     "nombre": "Empanadas Árabes",
-    "precio": 4.0,
+    "precio": 5.0,
     "moneda": "BS",
     "descripcion": "Especialidad de la casa. Empanadas árabes con un toque de limón y condimentos tradicionales que resaltan su exquisito sabor.",
     "imagen_url": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSNz0MsnsUhw2pSjS6ua_Q3VAHgj7w5DCRpFHJfSyHFTw&s=10",
